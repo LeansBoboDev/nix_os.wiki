@@ -15,3 +15,7 @@
 - mount /dev/mmcblk1 /mnt
 - cd /mnt
 - dowhateveryouwant
+
+- I really really want to add my configuration before booting what i need to do?
+- sudo mkdir -p /mnt/etc/nixos
+- sudo cp /myconfigs/* /mnt/etc/nixos
