@@ -3,9 +3,7 @@
 - Decompress if compressed
 - unzstd nixos-image-sd-card-changethistotheactualversion.img.zst
 - Plug in the micro sd card
-- dd if=nixos-image-sd-card-changethistotheactualversion.img \
-   of=/dev/mmcblk1 \
-   bs=4M status=progress conv=fsync
+- dd if=nixos-image-sd-card-changethistotheactualversion.img of=/dev/mmcblk bs=4M status=progress conv=fsync
 
 ### You cannot use chroot if you are uxing a x86_64 system, but if you already in a aarch64 system you can
 - mount /dev/mmcblk2 /mnt
