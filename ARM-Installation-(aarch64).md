@@ -17,3 +17,16 @@
 - I really really want to add my configuration before booting what i need to do?
 - sudo mkdir -p /mnt/etc/nixos
 - sudo cp /myconfigs/* /mnt/etc/nixos
+
+# Overclock
+mount /dev/mmcblk0p1 /mnt
+vim /mnt/config.txt
+```
+[pi4]
+...
+...
+# Overclock from 1.5 Ghz to 2.147 Ghz
+arm_freq=2147
+# Increase voltage
+over_voltage=6
+```
