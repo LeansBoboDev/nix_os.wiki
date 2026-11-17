@@ -30,3 +30,23 @@ arm_freq=2147
 # Increase voltage
 over_voltage=6
 ```
+
+# Extras
+## SDCard to boot only
+Raspberry pi 3 for example cannot boot on usb or internet because the rp3 only boots from the sdcard, but you can make any dummmy sdcard that only have the boot system and will automatically boot to the usb, follow this steps:
+- dosfstools (required)
+- root is required!!!
+- Download the latest image from official sources: https://hydra.nixos.org/job/nixos/unstable/nixos.sd_image.aarch64-linux
+- Decompress if compressed
+- unzstd nixos-image-sd-card-changethistotheactualversion.img.zst
+- LOOP=$(losetup -fP --show nixos-image-sd-card-????.img)
+- parted /dev/mmcblk1 --script mklabel msdos mkpart primary fat32 1MiB 100%
+- mkfs.vfat -F 32 -n BOOTSD /dev/mmcblk1p1
+- mkdir -p /mnt/img /mnt/sd
+- mount -o ro ${LOOP}p1 /mnt/img
+- mount /dev/sde1 /mnt/sd
+- cp -r /mnt/img/. /mnt/sd/
+- ls /mnt/sd # Check if everthing is correct
+- sync
+- umount /mnt/img /mnt/sd
+- losetup -d $LOOP
